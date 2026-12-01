@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f1d">
+<title>از مسئله تا راه‌حل</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#080f1d;--panel:#101b2b;--panel2:#142338;--line:#26374d;--text:#eaf2fb;--muted:#9aabc0;--gold:#f2c66d;--cyan:#68d5cf;--green:#86d6a8;--shadow:0 22px 60px #0006}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#17344c 0,transparent 38%),var(--bg);font-family:Vazirmatn,Tahoma,sans-serif;color:var(--text);line-height:2}
+button{font:inherit}
+.shell{max-width:1180px;margin:auto;padding:0 22px}
+header{padding:27px 0 34px;border-bottom:1px solid #ffffff0d;background:linear-gradient(110deg,#0b1626dd,#10243add)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:900;letter-spacing:-.5px}
+.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#f2c66d,#c58c35);color:#182235;display:grid;place-items:center;font-size:23px;box-shadow:0 7px 22px #e4b65b30}
+.topnote{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:5px 13px;border-radius:30px}
+.hero{padding:35px 0 5px;display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center}
+.kicker{color:var(--cyan);font-size:13px;font-weight:800;letter-spacing:.3px}
+h1{font-size:clamp(30px,4vw,48px);line-height:1.45;margin:5px 0 9px;font-weight:900}
+h1 span{color:var(--gold)}
+.hero p{color:#b3c2d2;margin:0;max-width:700px;font-size:14px}
+.hero-symbol{width:130px;height:130px;border-radius:38px;background:linear-gradient(145deg,#1c394d,#102236);border:1px solid #456075;display:grid;place-items:center;font-size:65px;box-shadow:inset 0 0 40px #6bd5cf12,0 18px 45px #0004;transform:rotate(3deg)}
+main{padding:30px 0 50px}
+.introline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.introline h2{font-size:18px;margin:0}.introline span{font-size:12px;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;align-items:start}
+.sidebar,.article{background:linear-gradient(155deg,#111e30,#0e1928);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.side-head{padding:19px 20px 13px;border-bottom:1px solid var(--line)}
+.side-head h3{font-size:16px;margin:0}.side-head p{font-size:11px;color:var(--muted);margin:2px 0 0}
+.problem-list{padding:10px;display:grid;gap:7px}
+.problem{width:100%;border:1px solid transparent;background:transparent;color:var(--text);display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:14px;text-align:right;cursor:pointer;transition:.2s}
+.problem:hover{background:#1b2b40;border-color:#31455d}
+.problem.active{background:linear-gradient(90deg,#163b48,#173043);border-color:#397e80;box-shadow:inset -3px 0 var(--cyan)}
+.picon{width:43px;height:43px;flex:0 0 43px;border-radius:13px;background:#1b3042;display:grid;place-items:center;font-size:22px}
+.problem.active .picon{background:#24515a}
+.ptxt{flex:1}.ptxt b{display:block;font-size:13px;font-weight:700}.ptxt small{display:block;color:var(--muted);font-size:10px}
+.num{font-size:11px;color:#71869e}
+.article{min-height:620px}
+.article-head{padding:26px 29px 23px;background:radial-gradient(circle at 90% 0,#24435480,transparent 43%),linear-gradient(135deg,#14283b,#101b2b);border-bottom:1px solid var(--line)}
+.article-meta{display:flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;font-weight:700}
+.article-icon{width:66px;height:66px;border-radius:20px;background:#1c3548;border:1px solid #3a596b;display:grid;place-items:center;font-size:35px;margin:17px 0 10px;box-shadow:0 9px 25px #0003}
+.article-head h2{font-size:27px;line-height:1.5;margin:0 0 7px;color:#fff}
+.lead{font-size:14px;color:#c0cedd;margin:0;max-width:760px}
+.article-body{padding:25px 29px 30px}
+.article-section{margin-bottom:23px}
+.section-heading{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--gold);margin:0 0 10px}
+.section-heading .mini{width:30px;height:30px;border-radius:10px;background:#473c28;display:grid;place-items:center;font-size:15px}
+.article-copy{font-size:14px;color:#c1ccda;margin:0;line-height:2.25;text-align:justify}
+.solution-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;margin:0;list-style:none}
+.solution-list li{display:flex;gap:10px;align-items:flex-start;padding:12px;background:#142638;border:1px solid #263e52;border-radius:14px;color:#d6e2ed;font-size:12px;line-height:1.9}
+.tick{color:var(--green);font-weight:900;font-size:16px}
+.result{border:1px solid #67552f;background:linear-gradient(110deg,#2b281e,#202638);border-radius:15px;padding:14px 16px;color:#e9d8ad;font-size:13px}
+.result b{color:var(--gold)}
+.quote{border-right:3px solid var(--cyan);padding:8px 14px;color:#a9c9cd;background:#10232d;border-radius:8px;font-size:12px;margin-top:20px}
+footer{border-top:1px solid #ffffff12;background:#0a1422;padding:24px 0 28px}
+.credits{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.creator{display:flex;align-items:center;gap:12px}
+.creator-icon{width:42px;height:42px;border-radius:14px;background:#2c2a22;color:var(--gold);display:grid;place-items:center;font-size:20px}
+.creator b{display:block;color:#f3d99c;font-size:13px}.creator small{display:block;color:var(--muted);font-size:11px}
+.footnote{font-size:11px;color:#71849a}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.problem-list{grid-template-columns:1fr 1fr}.article{min-height:0}.hero-symbol{width:100px;height:100px;font-size:48px}}
+@media(max-width:560px){.shell{padding:0 13px}.top{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr}.hero-symbol{display:none}.problem-list{grid-template-columns:1fr 1fr;padding:8px}.problem{padding:8px;gap:7px}.picon{width:35px;height:35px;flex-basis:35px;font-size:18px}.ptxt b{font-size:11px}.ptxt small{font-size:9px}.num{display:none}.article-head{padding:20px}.article-body{padding:20px}.article-head h2{font-size:22px}.solution-list{grid-template-columns:1fr}.introline{align-items:flex-start;flex-direction:column}}
+@media print{body{background:white;color:#111}.sidebar{display:none}.workspace{display:block}.article,.article-head{background:white;color:#111;box-shadow:none;border-color:#ccc}.article-head h2,.article-copy,.lead,.solution-list li{color:#111}.article-section{break-inside:avoid}footer{background:white;color:#111}}
+</style>
+</head>
+<body>
+<header>
+ <div class="shell">
+  <div class="top"><div class="brand"><div class="logo">✦</div><div>از مسئله تا راه‌حل</div></div><div class="topnote">پروژه‌ی دانش‌آموزی پرسش مهر</div></div>
+  <div class="hero">
+   <div><div class="kicker">از دیدن مسئله تا ساختن آینده</div><h1>هر مشکل، آغاز یک <span>راه‌حل</span> است.</h1><p>در این مجموعه با برخی از چالش‌های شهر، محیط‌زیست، مدرسه، خانواده و جامعه آشنا می‌شویم. از فهرست کنار صفحه یک موضوع را انتخاب کن؛ ابتدا مقاله‌ی کوتاهی درباره‌ی آن بخوان و سپس راهکارهای پیشنهادی را بررسی کن.</p></div>
+   <div class="hero-symbol">🌍</div>
+  </div>
+ </div>
+</header>
+<main class="shell">
+ <div class="introline"><h2>📚 موضوعات و مقاله‌ها</h2><span>برای مشاهده‌ی مقاله، روی یکی از عنوان‌ها بزنید.</span></div>
+ <div class="workspace">
+  <aside class="sidebar">
+   <div class="side-head"><h3>فهرست مشکلات</h3><p>۱۲ موضوع برای مطالعه و ایده‌پردازی</p></div>
+   <div class="problem-list" id="problemList"></div>
+  </aside>
+  <article class="article">
+   <div class="article-head">
+    <div class="article-meta"><span>مقاله‌ی موضوعی</span><span>•</span><span id="category">محیط‌زیست و منابع</span></div>
+    <div class="article-icon" id="icon">💧</div>
+    <h2 id="title">کمبود و هدررفت آب</h2>
+    <p class="lead" id="lead"></p>
+   </div>
+   <div class="article-body">
+    <section class="article-section"><h3 class="section-heading"><span class="mini">🔎</span> شرح مشکل و اهمیت آن</h3><p class="article-copy" id="description"></p></section>
+    <section class="article-section"><h3 class="section-heading"><span class="mini">💡</span> راه‌حل‌ها و پیشنهادها</h3><ul class="solution-list" id="solutions"></ul></section>
+    <section class="article-section"><div class="result"><b>🌱 نتیجه‌ای که می‌توانیم به آن برسیم:</b><br><span id="impact"></span></div></section>
+    <div class="quote">«برای بهتر شدن جامعه، لازم نیست همیشه کار بزرگی انجام دهیم؛ گاهی یک رفتار درست و یک پیشنهاد سازنده، شروع یک تغییر است.»</div>
+   </div>
+  </article>
+ </div>
+</main>
+<footer><div class="shell credits">
+ <div class="creator"><div class="creator-icon">✍️</div><div><b>سازنده: محمد حسین مرادی</b><small>دانش‌آموز مدرسه پروفسور کرمزاده • شهرستان مسجد سلیمان</small></div></div>
+ <div class="footnote">پروژه‌ای برای آگاهی، مسئولیت‌پذیری و آینده‌ای بهتر</div>
+</div></footer>
+<script>
+const data=[
+{icon:"💧",title:"کمبود و هدررفت آب",cat:"محیط‌زیست و منابع",lead:"آب، سرمایه‌ای حیاتی است؛ حفظ آن به آگاهی و همکاری همه‌ی ما نیاز دارد.",desc:"آب یکی از ارزشمندترین منابع زندگی است و در خانه، مدرسه، کشاورزی و صنعت کاربرد دارد. کاهش منابع آب و مصرف بی‌رویه، زندگی مردم و طبیعت را با دشواری روبه‌رو می‌کند. گاهی نیز به دلیل نشتی لوله‌ها یا عادت‌های نادرست، مقدار زیادی آب بدون استفاده هدر می‌رود. در شهرهای گرم و کم‌آب، توجه به این موضوع اهمیت بیشتری دارد؛ زیرا هر قطره آب می‌تواند برای زندگی امروز و نسل‌های آینده ارزشمند باشد.",solutions:["بستن شیر آب هنگام مسواک‌زدن و زمان‌هایی که به آب نیاز نداریم.","تعمیر شیرها و لوله‌های نشتی‌دار در خانه، مدرسه و محله.","استفاده از روش‌های آبیاری کم‌مصرف و مناسب برای گیاهان.","فرهنگ‌سازی درباره‌ی ارزش آب با ساخت پوستر و اجرای پویش دانش‌آموزی."],impact:"کاهش هدررفت آب، افزایش مسئولیت‌پذیری و کمک به حفظ منابع آبی برای آینده."},
+{icon:"⚡",title:"مصرف بی‌رویه برق و انرژی",cat:"انرژی و محیط‌زیست",lead:"مصرف درست انرژی، هم به اقتصاد خانواده کمک می‌کند و هم به طبیعت.",desc:"انرژی الکتریکی بخش مهمی از زندگی روزانه‌ی ماست؛ اما روشن ماندن چراغ‌ها و وسایل برقی بدون نیاز، مصرف انرژی و هزینه‌ی خانواده‌ها را افزایش می‌دهد. تولید انرژی نیز می‌تواند منابع طبیعی را مصرف کند و آلودگی به همراه داشته باشد. با تغییر چند عادت ساده می‌توانیم در خانه و مدرسه مصرف برق را منطقی‌تر کنیم.",solutions:["خاموش کردن چراغ‌ها و وسایل برقی هنگام ترک اتاق.","استفاده از نور طبیعی روز و لامپ‌های کم‌مصرف.","تنظیم درست وسایل سرمایشی و گرمایشی و بستن درها و پنجره‌ها هنگام استفاده.","آموزش الگوی مصرف صحیح انرژی به اعضای خانواده و هم‌کلاسی‌ها."],impact:"کاهش هزینه‌ها، جلوگیری از هدررفت انرژی و کمک به کاهش آلودگی محیط‌زیست."},
+{icon:"🗑️",title:"ریختن زباله در خیابان و طبیعت",cat:"پاکیزگی شهر و محیط‌زیست",lead:"پاکیزگی شهر فقط وظیفه‌ی پاکبانان نیست؛ مسئولیت مشترک همه‌ی شهروندان است.",desc:"رها کردن زباله در خیابان، پارک، رودخانه و طبیعت، چهره‌ی شهر را نازیبا می‌کند و به جانوران و گیاهان آسیب می‌رساند. زباله‌ها ممکن است مسیر عبور آب را مسدود کنند و آلودگی ایجاد کنند. اگر هر فرد زباله‌ی خود را در جای مناسب قرار دهد و مصرف مواد یک‌بارمصرف را کاهش دهد، محیط زندگی سالم‌تر و زیباتر خواهد شد.",solutions:["قرار دادن زباله در سطل‌های مخصوص و رها نکردن آن در طبیعت.","جدا کردن زباله‌های خشک و تر در خانه و مدرسه.","استفاده‌ی کمتر از کیسه‌ها و ظروف یک‌بارمصرف.","شرکت در پویش‌های پاک‌سازی محله با هماهنگی مدرسه و بزرگ‌ترها."],impact:"محله‌ای پاکیزه‌تر، کاهش آلودگی و تقویت حس مسئولیت‌پذیری شهروندان."},
+{icon:"🌫️",title:"آلودگی هوا و گردوغبار",cat:"سلامت و محیط‌زیست",lead:"هوای پاک برای سلامت انسان، گیاهان و جانوران ضروری است.",desc:"آلودگی هوا می‌تواند از دود خودروها، برخی فعالیت‌های صنعتی و گردوغبار ناشی شود. هوای آلوده کیفیت زندگی را پایین می‌آورد و ممکن است برای سلامت افراد، به‌ویژه کودکان و سالمندان، مشکل ایجاد کند. برای بهتر شدن کیفیت هوا، هم رفتارهای فردی اهمیت دارند و هم برنامه‌ریزی و اقدامات مسئولان شهری و محیط‌زیستی.",solutions:["استفاده از حمل‌ونقل عمومی یا هم‌مسیر شدن با دیگران در صورت امکان.","پیاده‌روی و دوچرخه‌سواری فقط در مسیرهای امن و مناسب.","حفاظت از درختان و توسعه‌ی فضای سبز با گیاهان سازگار با اقلیم.","توجه به هشدارهای رسمی کیفیت هوا و توصیه‌های بهداشتی."],impact:"افزایش آگاهی عمومی و کمک به کاهش آلاینده‌ها و حفاظت از سلامت مردم."},
+{icon:"🚦",title:"ترافیک و بی‌نظمی عبورومرور",cat:"مسائل شهری",lead:"رفت‌وآمد منظم و ایمن، کیفیت زندگی در شهر را بهتر می‌کند.",desc:"ترافیک یکی از مشکلات بسیاری از شهرهاست. افزایش استفاده از خودروهای شخصی، توقف دوبله و رعایت نکردن قوانین می‌تواند رفت‌وآمد را دشوار کند و زمان زیادی از شهروندان بگیرد. این وضعیت گاهی مصرف سوخت و آلودگی هوا را نیز افزایش می‌دهد. حل این مشکل به همکاری مردم و بهبود امکانات حمل‌ونقل شهری نیاز دارد.",solutions:["استفاده از اتوبوس و دیگر وسایل حمل‌ونقل عمومی در مسیرهای مناسب.","رعایت قوانین راهنمایی و رانندگی و پرهیز از توقف دوبله.","تقویت مسیرهای امن پیاده‌روی و دوچرخه‌سواری با برنامه‌ریزی شهری.","فرهنگ‌سازی برای رعایت حق عابران پیاده و دیگر رانندگان."],impact:"کاهش بی‌نظمی، رفت‌وآمد ایمن‌تر و شهری آرام‌تر."},
+{icon:"🌳",title:"کمبود فضای سبز و درختان",cat:"طبیعت شهری",lead:"درختان و پارک‌ها، شهر را زنده‌تر و زندگی را دلپذیرتر می‌کنند.",desc:"فضای سبز برای زیبایی شهر، ایجاد محیطی مناسب برای استراحت و کمک به بهبود شرایط محیطی اهمیت دارد. کمبود پارک و درخت، فرصت ارتباط مردم با طبیعت را کمتر می‌کند. در شهرهای گرم، انتخاب گیاهان سازگار با آب‌وهوا و کم‌آب‌بر اهمیت زیادی دارد تا نگهداری فضای سبز به منابع آب فشار وارد نکند.",solutions:["مراقبت از درختان موجود و جلوگیری از آسیب رساندن به آن‌ها.","کاشت گیاهان بومی و کم‌آب‌بر با راهنمایی کارشناسان.","رسیدگی داوطلبانه و گروهی به فضای سبز محله.","پیشنهاد ایجاد پارک و فضای سبز در مکان‌های مناسب به مسئولان شهر."],impact:"محیط شهری زیباتر، فرصت بیشتر برای تفریح و ارتباط بهتر با طبیعت."},
+{icon:"📚",title:"کمبود امکانات آموزشی",cat:"مدرسه و آموزش",lead:"همه‌ی دانش‌آموزان باید فرصت مناسبی برای یادگیری و شکوفایی استعدادهایشان داشته باشند.",desc:"کتابخانه‌ی مجهز، وسایل کمک‌آموزشی و فضای مناسب مطالعه می‌توانند یادگیری را آسان‌تر کنند. در بعضی مدارس ممکن است کمبود یا فرسودگی امکانات، فرصت تمرین و تجربه را محدود کند. دانش‌آموزان نیز می‌توانند با مراقبت از وسایل موجود و ارائه‌ی پیشنهادهای سازنده در بهتر شدن محیط آموزشی نقش داشته باشند.",solutions:["راه‌اندازی قفسه‌ی تبادل کتاب و استفاده‌ی مشترک از منابع آموزشی.","مراقبت گروهی از تجهیزات و وسایل مدرسه.","تشکیل گروه‌های مطالعه و یادگیری همیارانه بین دانش‌آموزان.","انتقال محترمانه‌ی نیازها و پیشنهادها به مدیران و مسئولان مدرسه."],impact:"افزایش فرصت یادگیری، همکاری دانش‌آموزان و استفاده‌ی بهتر از امکانات."},
+{icon:"🧹",title:"نظافت و بهداشت محیط مدرسه",cat:"مدرسه و آموزش",lead:"مدرسه‌ی پاکیزه، محیطی دلپذیرتر برای آموزش و دوستی می‌سازد.",desc:"دانش‌آموزان ساعت‌های زیادی از روز را در مدرسه می‌گذرانند. اگر کلاس‌ها، حیاط و سرویس‌های بهداشتی تمیز نباشند، محیط یادگیری ناخوشایند می‌شود. رعایت بهداشت، استفاده‌ی درست از امکانات و گزارش خرابی‌ها به مسئولان، کارهایی هستند که همه می‌توانند در آن سهم داشته باشند.",solutions:["قرار دادن زباله در سطل و تمیز نگه داشتن کلاس و حیاط.","اجرای برنامه‌های گروهی برای یادآوری مسئولیت‌پذیری و نظافت.","گزارش محترمانه‌ی خرابی‌ها و کمبود امکانات بهداشتی به مسئولان.","صرفه‌جویی در آب و استفاده‌ی درست از امکانات مدرسه."],impact:"مدرسه‌ای سالم‌تر، منظم‌تر و مناسب‌تر برای یادگیری."},
+{icon:"💬",title:"اختلاف و سوءتفاهم بین دوستان",cat:"روابط اجتماعی",lead:"گفت‌وگوی محترمانه می‌تواند بسیاری از اختلاف‌ها را به فرصتی برای شناخت بهتر تبدیل کند.",desc:"در دوستی‌ها ممکن است به دلیل تفاوت دیدگاه، قضاوت عجولانه یا منتقل شدن نادرست یک پیام، سوءتفاهم به وجود بیاید. اگر افراد به جای گفت‌وگو از یکدیگر فاصله بگیرند یا به هم بی‌احترامی کنند، مشکل بزرگ‌تر می‌شود. شنیدن حرف طرف مقابل و بیان آرام احساسات، راهی برای حل بسیاری از اختلاف‌هاست.",solutions:["گوش دادن با احترام و بدون قطع کردن صحبت دیگران.","بیان احساسات و خواسته‌ها بدون توهین یا سرزنش.","پرسیدن و روشن کردن سوءتفاهم به جای شایعه‌پراکنی.","کمک گرفتن از معلم یا مشاور قابل اعتماد در اختلاف‌های جدی."],impact:"روابط دوستانه‌ی سالم‌تر، افزایش اعتماد و تقویت مهارت گفت‌وگو."},
+{icon:"🤝",title:"قلدری و کنار گذاشتن دیگران",cat:"احترام و همدلی",lead:"هیچ دانش‌آموزی نباید در مدرسه احساس تنهایی، ترس یا بی‌احترامی کند.",desc:"تمسخر، آزار کلامی یا کنار گذاشتن عمدی یک دانش‌آموز از جمع می‌تواند احساس امنیت و تعلق او را کاهش دهد. مدرسه زمانی محیطی موفق است که همه‌ی دانش‌آموزان با تفاوت‌هایشان پذیرفته شوند. بی‌تفاوت نبودن در برابر آزار و کمک خواستن از بزرگسالان قابل اعتماد، اهمیت زیادی دارد.",solutions:["رفتار محترمانه و پذیرفتن تفاوت‌های فردی.","حمایت از دانش‌آموزی که مورد آزار قرار گرفته و تنها نگذاشتن او.","اطلاع دادن به معلم، مشاور یا بزرگسال قابل اعتماد.","اجرای فعالیت‌های گروهی برای تقویت همدلی و همکاری."],impact:"فضایی امن‌تر و دوستانه‌تر که در آن همه احساس احترام و تعلق کنند."},
+{icon:"🏡",title:"کمبود گفت‌وگو در خانواده",cat:"خانواده و زندگی",lead:"خانواده با شنیدن، گفت‌وگو و احترام متقابل، محکم‌تر می‌شود.",desc:"مشغله‌های روزانه و استفاده‌ی زیاد از تلفن همراه ممکن است فرصت گفت‌وگوی اعضای خانواده را کمتر کند. وقتی افراد فرصت کافی برای بیان نگرانی‌ها و شنیدن حرف یکدیگر نداشته باشند، احتمال سوءتفاهم بیشتر می‌شود. اختصاص زمانی کوتاه برای فعالیت مشترک و گفت‌وگوی بدون عجله می‌تواند به بهتر شدن ارتباط کمک کند.",solutions:["اختصاص زمانی کوتاه و منظم برای گفت‌وگوی خانوادگی.","گوش دادن بدون قضاوت و قطع کردن صحبت دیگران.","انجام فعالیت مشترک مانند پیاده‌روی، بازی یا مطالعه.","بیان محترمانه‌ی نیازها و قدردانی از یکدیگر."],impact:"صمیمیت بیشتر، درک متقابل و همکاری بهتر میان اعضای خانواده."},
+{icon:"📱",title:"استفاده‌ی نادرست از فضای مجازی",cat:"زندگی دیجیتال",lead:"فناوری زمانی مفید است که آگاهانه، متعادل و مسئولانه از آن استفاده کنیم.",desc:"اینترنت و شبکه‌های اجتماعی فرصت‌های زیادی برای یادگیری و ارتباط فراهم می‌کنند؛ اما استفاده‌ی بی‌برنامه از آن‌ها ممکن است زمان مطالعه، خواب و ارتباط حضوری را کاهش دهد. انتشار خبرهای بررسی‌نشده و بی‌توجهی به حریم خصوصی نیز می‌تواند مشکل‌ساز شود. یادگیری سواد رسانه‌ای به ما کمک می‌کند انتخاب‌های بهتری داشته باشیم.",solutions:["تعیین زمان متعادل و مشخص برای استفاده از برنامه‌ها و بازی‌ها.","بررسی اعتبار خبرها پیش از بازنشر آن‌ها.","حفظ حریم خصوصی و منتشر نکردن اطلاعات شخصی.","ایجاد تعادل میان فعالیت آنلاین، مطالعه، استراحت و ارتباط حضوری."],impact:"استفاده‌ای آگاهانه‌تر، امن‌تر و مفیدتر از فناوری."}
+];
+const list=document.getElementById("problemList");
+function showProblem(index){
+ const p=data[index];
+ document.getElementById("category").textContent=p.cat;
+ document.getElementById("icon").textContent=p.icon;
+ document.getElementById("title").textContent=p.title;
+ document.getElementById("lead").textContent=p.lead;
+ document.getElementById("description").textContent=p.desc;
+ document.getElementById("impact").textContent=p.impact;
+ const ul=document.getElementById("solutions");ul.innerHTML="";
+ p.solutions.forEach(s=>{const li=document.createElement("li");const tick=document.createElement("span");tick.className="tick";tick.textContent="✓";const txt=document.createElement("span");txt.textContent=s;li.append(tick,txt);ul.appendChild(li)});
+ document.querySelectorAll(".problem").forEach((el,i)=>el.classList.toggle("active",i===index));
+}
+data.forEach((p,i)=>{
+ const b=document.createElement("button");b.type="button";b.className="problem"+(i===0?" active":"");
+ b.innerHTML=`<span class="picon">${p.icon}</span><span class="ptxt"><b>${p.title}</b><small>${p.cat}</small></span><span class="num">${String(i+1).padStart(2,"0")}</span>`;
+ b.addEventListener("click",()=>showProblem(i));list.appendChild(b);
+});
+showProblem(0);
+</script>
+</body>
+</html>
